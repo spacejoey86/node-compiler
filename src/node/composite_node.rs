@@ -65,4 +65,10 @@ impl CompositeNode {
         });
         self
     }
+
+    pub fn add_output(mut self, node_index: usize, output_index: usize) -> Self {
+        // outputs can be connected to anything while remaining a DAG
+        self.output_connections.push(Connection { node_index, output_index });
+        self
+    }
 }
