@@ -1,7 +1,7 @@
 use crate::node::{Node, SequenceOfBytes};
 
 pub struct CompositeNode {
-    internal_nodes: Vec<InternalNode>,
+    internal_nodes: Vec<InternalNode>, // stored in topological order
     output_connections: Vec<Connection>,
 }
 
@@ -17,7 +17,6 @@ struct Connection {
 
 impl CompositeNode {
     pub fn eval(&self, inputs: Vec<SequenceOfBytes>) -> Vec<SequenceOfBytes> {
-        // modify instructions. "choose a data structure to store/look up intermediate values by their connection indexes"?
         let mut intermediate_values = vec![inputs];
         for internal_node in self.internal_nodes.iter() {
             let inputs: Vec<SequenceOfBytes> = internal_node
@@ -31,7 +30,6 @@ impl CompositeNode {
             intermediate_values.push(outputs)
         }
 
-        // add this step to instructions:
         return self
             .output_connections
             .iter()
@@ -55,8 +53,10 @@ impl CompositeNode {
             input_connections: input_connections
                 .into_iter()
                 .map(|(node_index, output_index)| {
-                    assert!(node_index <= length);
+                    assert!(node_index <= length); // assert to enforce this is still a DAG
+                    // could return `Result<Self, _>` instead?
                     Connection {
+                        // currently no check these indexes exist
                         node_index,
                         output_index,
                     }
