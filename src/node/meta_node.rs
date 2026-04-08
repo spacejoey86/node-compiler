@@ -1,8 +1,8 @@
 use crate::node::SequenceOfBytes;
 
-pub struct Meta {}
+pub struct MetaNode {}
 
-impl Meta {
+impl MetaNode {
     pub fn eval(&self, input: Vec<SequenceOfBytes>) -> Vec<SequenceOfBytes> {
         let mut tape: Vec<u8> = vec![0];
         let mut head: usize = 0;

@@ -1,16 +1,16 @@
 pub mod composite_node;
-pub mod meta;
+pub mod meta_node;
 
 use composite_node::CompositeNode;
 
-use crate::node::meta::Meta;
+use crate::node::meta_node::MetaNode;
 
 pub type SequenceOfBytes = Box<[u8]>;
 
 pub enum Node {
     Composite(CompositeNode),
     Literal(SequenceOfBytes),
-    Meta(Meta),
+    Meta(MetaNode),
 }
 
 impl Node {
